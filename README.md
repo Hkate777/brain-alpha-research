@@ -52,6 +52,10 @@ If you want to continue this research, read in this order:
 3. `research/self-correlation-analysis.md` — understand why "just find a high Sharpe" doesn't work.
 4. `research/consultant-path.md` — the only real way out (new regions + 400k fields).
 
+## Next (planned, untested)
+
+The self-correlation wall was diagnosed but never attacked with a selection algorithm. A generic greedy decorrelation pass (`|corr| <= 0.70` over the candidate pool, rank by |IC| first) is now in `tools/greedy_decorrelation.py` — **methodology port only, not yet run on real alpha returns**. Ported from `GF-creator-code/gp-factor-mining`; treat its output as [target] until it is [measured] on the 1,091-candidate set described in `research/self-correlation-analysis.md`.
+
 ## License & disclaimer
 
 Research notes for educational purposes. No investment advice. WorldQuant BRAIN is a trademark of WorldQuant, LLC. Alpha expressions are published for research documentation; filling the platform with copied public formulas raises correlation and defeats the purpose.

@@ -1,6 +1,6 @@
 ---
 name: brain-alpha-researcher
-description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 60+ 次实测的负面结果与平台规则，避免重复踩坑。
+description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 30 条实测记录（16 个信号家族）的负面结果与平台规则，避免重复踩坑。
 ---
 
 # BRAIN Alpha Researcher
@@ -11,8 +11,8 @@ description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha �
 
 在提出任何候选表达式前，必须先做三件事：
 
-1. **查已提交 alpha 占用的信号源**（见 `references/occupied-signals.md`）。若候选落在这 4 类里（价格反转、现金流、杠杆、量价 corr），自相关几乎必然 >0.9，**直接告诉用户不要测**。
-2. **查已证伪清单**（见 `references/failed-families.md`）。20+ 家族、60+ 模拟已测过，重复测试是浪费。
+1. **查已提交 alpha 占用的信号源**（见 `../data/submitted-alphas.md`）。若候选落在这 4 类里（价格反转、现金流、杠杆、量价 corr），自相关几乎必然 >0.9，**直接告诉用户不要测**。
+2. **查已证伪清单**（见 `../research/signal-families.md`）。20+ 家族、30 条记录实验已测过，重复测试是浪费。
 3. **查 TEST 期**。强 IS Sharpe 不够——2023 是 regime shift，很多因子在 TEST 转负。
 
 ## 关键规则（背下来）
@@ -80,11 +80,19 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 1. 明确说"做不到"，并给出数据依据。
 2. 不假装"下一步就能成"来敷衍。
 3. 提供真实出路：升顾问解锁新市场，或接受现状。
-4. 不用"再试一次"消耗用户时间——20+ 变体的数据已经说明问题。
+4. 不用"再试一次"消耗用户时间——30 条记录、16 个家族的数据已经说明问题。
 
-## 参考文件
+## 参考数据（本仓库根目录，非副本）
 
-- `references/occupied-signals.md` — 已提交 6 个 alpha 的信号占用
-- `references/failed-families.md` — 20+ 家族完整证伪清单
-- `references/experiment-log.md` — 60+ 模拟的关键结果
-- `references/platform-mechanics.md` — 平台规则、积分、顾问路径
+本 agent 不维护数据副本。所有实证数据直接引用仓库根目录的单一数据源：
+
+- `../data/submitted-alphas.md` — 已提交 6 个 alpha 的信号占用
+- `../research/signal-families.md` — 信号家族完整证伪清单
+- `../data/experiments.csv` — 30 条关键实验记录（唯一数据源）
+- `../research/consultant-path.md` — 平台规则、积分、顾问路径
+- `../research/fitness-and-gates.md` — Fitness 公式与提交门槛
+- `../research/self-correlation-analysis.md` — 自相关诊断
+- `../research/regime-shift-2023.md` — 2023 regime shift
+- `../NOTES.md` — UI 与浏览器自动化踩坑
+
+安装为 Skill 时请一并复制上述文件，或保持本目录与仓库根目录的相对路径结构。

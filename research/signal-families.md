@@ -1,4 +1,6 @@
-# Signal Families Tested (20+ families, 60+ simulations)
+# Signal Families Tested (16 families, 30 tabulated experiments)
+
+Counts are reproducible from `../data/experiments.csv` (30 data rows, 16 unique `family` values).
 
 All tests: USA / D1 / TOP3000 / Subindustry / Decay 4 / Trunc 0.01 unless noted.
 

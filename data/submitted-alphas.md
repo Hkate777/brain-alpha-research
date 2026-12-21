@@ -1,15 +1,37 @@
-# The 6 ACTIVE Submitted Alphas
+# The 6 ACTIVE Submitted Alphas (Reproducible)
 
 These define the occupied signal space. Any new alpha must be orthogonal to all of them.
 
-| # | Alpha ID | Expression | Signal family | Submitted |
+## Common configuration
+
+All 6 were submitted under USA / D1 / TOP3000 / Fast Expression. Per-alpha deviations are in the table.
+
+| Setting | Default | Early submissions |
+|---|---|---|
+| Region | USA | USA |
+| Delay | 1 | 0 (alphas #3, #4) |
+| Universe | TOP3000 | TOP3000 |
+| Neutralization | Subindustry | Industry (alphas #3, #4) |
+| Decay | 4 | 0 (alphas #3, #4) |
+| Truncation | 0.01 | 0.08 (alphas #3, #4) |
+
+## The 6 alphas
+
+| # | Alpha ID | Expression | Signal family | Config / result |
 |---|---|---|---|---|
-| 1 | `blr31VaK` | `-rank(ts_av_diff(close,10)) + rank(cashflow_op/cap)` | Reversal + cash flow | ~2026-12-17 |
-| 2 | `2rGYq618` | `rank(-ts_corr(close,volume,30)) * (rank(assets/cap) + 0.6*rank(liabilities/cap))` | Corr30 + leverage | earlier |
-| 3 | `ZYc9P3Nd` | `rank(liabilities/assets) - 0.5*rank(ts_corr(close,volume,10))` | Leverage + corr10 | 2026-12-03 (Sharpe 2.02 / Fit 1.55) |
-| 4 | `3qGew8Q6` | `rank(liabilities/assets)` | Pure leverage | 2026-11-30 |
-| 5 | `A1LzmV2d` | `-1*(group_rank(ts_delta(close,5),subindustry) + group_rank(ts_delta(close,10),subindustry) + ...)` | Group-rank reversal | 2026-11-25 |
-| 6 | `rK0gG7go` | `-1*(rank(ts_delta(close,5)) + rank(ts_delta(close,10)) + rank(ts_delta(close,20)) + rank(ts_delta(close,60)))` | Multi-window reversal | 2026-11-25 |
+| 1 | `blr31VaK` | `-rank(ts_av_diff(close,10)) + rank(cashflow_op/cap)` | Reversal + cash flow | D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01 · submitted ~2026-12-17 |
+| 2 | `2rGYq618` | `rank(-ts_corr(close,volume,30)) * (rank(assets/cap) + 0.6*rank(liabilities/cap))` | Corr30 + leverage | D1 / TOP3000 |
+| 3 | `ZYc9P3Nd` | `rank(liabilities/assets) - 0.5*rank(ts_corr(close,volume,10))` | Leverage + corr10 | **D0 / TOP3000 / Industry / Decay0 / Trunc0.08** · 2026-12-03 · Sharpe 2.02 / Fitness 1.55 / Returns 13.92% / Turnover 23.51% / 8-of-8 checks |
+| 4 | `3qGew8Q6` | `rank(liabilities/assets)` | Pure leverage | **D0 / TOP3000 / Industry / Decay0 / Trunc0.08** · 2026-11-30 |
+| 5 | `A1LzmV2d` | `-1*(group_rank(ts_delta(close,5),subindustry) + group_rank(ts_delta(close,10),subindustry) + ...)` | Group-rank reversal | D1 / TOP3000 / Subindustry / Decay4 · 2026-11-25 · `...` = additional short-window group_rank reversal terms (truncated in source log) |
+| 6 | `rK0gG7go` | `-1*(rank(ts_delta(close,5)) + rank(ts_delta(close,10)) + rank(ts_delta(close,20)) + rank(ts_delta(close,60)))` | Multi-window reversal | D1 / TOP3000 / Subindustry / Decay4 · 2026-11-25 |
+
+## Reproduce one
+
+1. Open `platform.worldquantbrain.com/simulate`, log in.
+2. Settings → set Region / Delay / Universe / Neutralization / Decay / Truncation per row → **Apply**.
+3. Paste expression → Simulate → read IS Summary.
+4. **Do not re-submit.** These are already ACTIVE. Re-simulation is verification only; submitting an identical expression fails self-correlation at 1.0.
 
 ## Occupied signal map
 
@@ -31,6 +53,6 @@ These define the occupied signal space. Any new alpha must be orthogonal to all 
 
 ## Unoccupied (NOT tested, needs new access)
 
-- Insider transactions
+- Insider transaction data
 - Options implied volatility surface
 - Non-USA regions (CHN / ASI / EUR) — requires Consultant tier

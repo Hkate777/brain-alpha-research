@@ -1,11 +1,11 @@
 # brain-alpha-researcher Agent
 
-An agent derived from 60+ real WorldQuant BRAIN simulations. Its purpose is not to generate more failed experiments — it is to **stop you from repeating them** and point to what actually can work.
+An agent derived from 30 tabulated WorldQuant BRAIN experiments (16 signal families). Its purpose is not to generate more failed experiments — it is to **stop you from repeating them** and point to what actually can work.
 
 ## What it encodes
 
 - The 6 submitted alphas and their occupied signal space (so it can say "don't test reversal/cashflow/leverage/corr — guaranteed 0.9+ correlation").
-- The 20+ signal families already falsified, with measured Sharpe/Fitness/correlation for each.
+- The 16 signal families already falsified, with measured Sharpe/Fitness/correlation for each.
 - The Fitness formula and all submission gates.
 - The 2023 regime shift lesson (strong IS ≠ submittable; TEST is decisive).
 - The multi-leg mixing trap (3 legs raised correlation, not lowered it).
@@ -15,31 +15,40 @@ An agent derived from 60+ real WorldQuant BRAIN simulations. Its purpose is not 
 
 ## Install as a WorkBuddy Skill
 
-Copy `SKILL.md` and `references/` into your skills directory:
+Copy `SKILL.md` into a skills directory, and keep the referenced data files reachable at the relative paths it declares (`../data/`, `../research/`, `../NOTES.md`).
 
 ```
 # User-level (all projects)
 ~/.workbuddy/skills/brain-alpha-researcher/
+├── SKILL.md
+├── data/         <- copy from repo root
+├── research/     <- copy from repo root
+└── NOTES.md      <- copy from repo root
 
 # Or project-level
 <workspace>/.workbuddy/skills/brain-alpha-researcher/
 ```
 
-Then the skill is available in any session via the skill catalog.
+If you copy only `SKILL.md` without the referenced files, the agent loses its empirical grounding — it will still follow the workflow but cannot check the occupied-signal or falsified-family lists.
 
 ## Use directly as an agent prompt
 
-Alternatively, feed `SKILL.md` + `references/*` as the system prompt to any LLM agent. The instructions are self-contained and tool-agnostic.
+Feed `SKILL.md` plus the referenced files listed below as the system prompt to any LLM agent. The instructions are self-contained and tool-agnostic.
 
-## Files
+## Files (single source of truth — no duplicates)
 
-| File | Purpose |
-|---|---|
-| `SKILL.md` | Main agent instructions — decision workflow, rules, honesty policy |
-| `references/occupied-signals.md` | The 6 submitted alphas and occupied signal space |
-| `references/failed-families.md` | 20+ families with measured results |
-| `references/experiment-log.csv` | 30+ key experiments in structured form |
-| `references/platform-mechanics.md` | Score, Gold, consultant unlock path |
+| Referenced by SKILL.md | Lives in repo root | Purpose |
+|---|---|---|
+| `../data/submitted-alphas.md` | `data/submitted-alphas.md` | 6 submitted alphas, reproducible config table |
+| `../research/signal-families.md` | `research/signal-families.md` | 16 families with measured results |
+| `../data/experiments.csv` | `data/experiments.csv` | 30 experiments, 11 columns, no BOM |
+| `../research/consultant-path.md` | `research/consultant-path.md` | Score, Gold, consultant unlock path |
+| `../research/fitness-and-gates.md` | `research/fitness-and-gates.md` | Fitness formula and submission gates |
+| `../research/self-correlation-analysis.md` | `research/self-correlation-analysis.md` | Self-correlation diagnosis |
+| `../research/regime-shift-2023.md` | `research/regime-shift-2023.md` | 2023 regime shift |
+| `../NOTES.md` | `NOTES.md` | UI and browser automation lessons |
+
+`agent/` holds no data copies. All empirical content lives in `data/` and `research/`.
 
 ## Design philosophy
 

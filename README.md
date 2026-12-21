@@ -1,2 +1,51 @@
-# brain-alpha-research
-WorldQuant BRAIN alpha research archive: 60+ experiments, self-correlation data, and a derived research agent
+# WorldQuant BRAIN Alpha Research Archive
+
+> A research log of systematic alpha factor exploration on WorldQuant BRAIN (USA / TOP3000 / D1).
+> Period: 2026-11-30 → 2026-12-21 · 20+ signal families · 60+ simulations · 6 submitted alphas.
+
+## What this repo is
+
+This is an **empirical research archive**, not a winning strategy. It documents a systematic attempt to submit a 7th alpha to reach the `10,000` Challenge Score threshold (Gold Level → Research Consultant invitation). The 7th alpha was never found — the signal space under the account's constraints was exhausted. The value here is the **negative results, methodology, and platform mechanics** that were learned along the way.
+
+## Key findings at a glance
+
+| Finding | Detail |
+|---|---|
+| Fitness formula | `Sharpe × sqrt(|Returns| / max(Turnover, 0.125))` — empirically verified |
+| Hard submission gates | Sharpe ≥ 1.25, Fitness ≥ 1.0, Turnover 1–70%, self-correlation < 0.7 |
+| Signal crowding is the real wall | Every high-Sharpe candidate (1.7–2.0) correlated ≥ 0.9 with the 6 submitted alphas |
+| Orthogonal signals are weak | Volume reversal, low-vol, quality, momentum, options, news sentiment — all failed |
+| 2023 regime shift | Value/mean-reversion factors that work 2019–2022 went negative in 2023 hold-out |
+| Underutilized fields | Zero quota cost, but no predictive power — that's *why* they're underutilized |
+| Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
+
+Final state: **6 ACTIVE alphas, 9,359/10,000 Score (94%), Gold not reached.**
+
+## Repository structure
+
+```
+.
+├── README.md                          # this file
+├── research/
+│   ├── fitness-and-gates.md           # Fitness formula, thresholds, submission mechanics
+│   ├── signal-families.md             # 20+ families tested, with results
+│   ├── self-correlation-analysis.md   # the central blocker, diagnosed
+│   ├── regime-shift-2023.md           # why 2019-2022 alphas died in 2023
+│   └── consultant-path.md             # how to actually unlock new data/regions
+├── data/
+│   ├── experiments.csv                # full experiment log (expression, config, result)
+│   └── submitted-alphas.md            # the 6 ACTIVE alphas and their signal sources
+└── NOTES.md                           # platform UI quirks, browser automation lessons
+```
+
+## Reproduce / extend
+
+If you want to continue this research, read in this order:
+1. `research/fitness-and-gates.md` — know the scoring rules.
+2. `data/submitted-alphas.md` — know which signal sources are occupied.
+3. `research/self-correlation-analysis.md` — understand why "just find a high Sharpe" doesn't work.
+4. `research/consultant-path.md` — the only real way out (new regions + 400k fields).
+
+## License & disclaimer
+
+Research notes for educational purposes. No investment advice. WorldQuant BRAIN is a trademark of WorldQuant, LLC. Alpha expressions are published for research documentation; filling the platform with copied public formulas raises correlation and defeats the purpose.

@@ -54,7 +54,7 @@ If you want to continue this research, read in this order:
 
 ## Next (planned, untested)
 
-The self-correlation wall was diagnosed but never attacked with a selection algorithm. A generic greedy decorrelation pass (`|corr| <= 0.70` over the candidate pool, rank by |IC| first) is now in `tools/greedy_decorrelation.py` — **methodology port only, not yet run on real alpha returns**. Ported from `GF-creator-code/gp-factor-mining`; treat its output as [target] until it is [measured] on the 1,091-candidate set described in `research/self-correlation-analysis.md`.
+The self-correlation wall was diagnosed but never attacked with a selection algorithm. A generic greedy decorrelation pass (`|corr| <= 0.70` over the candidate pool, rank by |IC| first) is now in `tools/greedy_decorrelation.py` — **tooling only, not yet run on real alpha returns**. Treat its output as [target] until it is [measured] on the 1,091-candidate set described in `research/self-correlation-analysis.md`.
 
 ## License & disclaimer
 

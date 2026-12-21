@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Greedy decorrelation: pick the largest factor subset with |pairwise corr| <= threshold.
 
-Methodology ported from GF-creator-code/gp-factor-mining (greedy
-|corr| <= 0.70 decorrelation pass over a candidate factor pool). Generic
-algorithm, no domain data included -- feed it YOUR factor return matrix.
+Greedy |corr| <= threshold decorrelation pass over a candidate factor
+pool. Generic algorithm, no domain data included -- feed it YOUR factor
+return matrix.
 
 Usage:
     # factor returns CSV: rows = time, cols = factors (numeric)

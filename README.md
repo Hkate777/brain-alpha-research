@@ -21,7 +21,7 @@ This is an **empirical research archive**. It documents a systematic hunt for a 
 | Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
 | **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. |
 
-Final state: **7 ACTIVE alphas submitted; score was 9,359 before #7, needing >10,000 strictly for Gold (03:00 ET = 16:00 Beijing winter-time update on 2026-12-23).**
+Final state: **Gold reached — 11,172 / 10,000 Score, 7 ACTIVE alphas, Rank 19,003 (2026-12-23 16:00 Beijing). Research Consultant invitation received via platform.** Next step: Workday application (20-day deadline) → contract → background check.
 
 ## Repository structure
 

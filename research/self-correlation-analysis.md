@@ -4,7 +4,7 @@
 
 Self-correlation = PnL correlation between your candidate alpha and your already-submitted alphas. Gate: **< 0.7**. If above, you need Sharpe ≥ 10% higher than the correlated alpha to escape.
 
-## The 6 submitted alphas and their signal footprint
+## The original 6 submitted alphas and their signal footprint (before alpha #7)
 
 | ID | Expression | Occupied signal |
 |---|---|---|
@@ -37,6 +37,20 @@ Occupied space: **price reversal (every form), cash flow, leverage, price-volume
 - **Reversal leg collides with 3 reversal alphas** — unavoidable in this account.
 - **Industry neutralization is catastrophic** (0.9841) — it aligns with the submitted alphas' neutralization. Subindustry is mandatory.
 - **group_rank on the reversal leg did not help** — the collision source is the debt/leverage leg, not the reversal leg.
+
+## Resolution: swap the correlated leg's expression (2026-12-22)
+
+The wall was broken by identifying **which leg** collided and changing its mathematical expression, not by changing the value leg or adding legs:
+
+| Reversal expression | Self-correlation |
+|---|---|
+| `ts_av_diff(close,10)` | 0.7667 |
+| `ts_delta(vwap,10)` | **0.7326** |
+| `ts_decay_linear(close/vwap,10)` | **< 0.7 → 8 PASS** |
+
+Submitted as `gJgLLY7e` (paired with `rank(debt/enterprise_value)`): Sharpe 1.70 / Fitness 1.41 / TEST 2023 0.58.
+
+Why it worked: all 3 submitted reversal alphas used `close`, so VWAP-deviation decay reversal occupied a structurally different region of signal space. Conversely, changing the **value** leg never worked because `/cap` and `cashflow_op/cap` collided with the other alphas (0.865–0.9999).
 
 ## Why the escape hatch doesn't work
 

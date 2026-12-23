@@ -1,10 +1,10 @@
-# Signal Families Tested (16 families, 30 tabulated experiments)
+# Signal Families Tested (20 families, 36 tabulated experiments)
 
-Counts are reproducible from `../data/experiments.csv` (30 data rows, 16 unique `family` values).
+Counts are reproducible from `../data/experiments.csv` (36 data rows, 20 unique `family` values).
 
 All tests: USA / D1 / TOP3000 / Subindustry / Decay 4 / Trunc 0.01 unless noted.
 
-## Occupied by the 6 submitted alphas (AVOID these)
+## Occupied by the 6 original submitted alphas (AVOID these)
 
 | Signal | Submitted expression |
 |---|---|
@@ -43,9 +43,20 @@ All tests: USA / D1 / TOP3000 / Subindustry / Decay 4 / Trunc 0.01 unless noted.
 | TOP1000 universe | Sharpe 1.16 | Signal dies on large caps |
 | TOP500 universe | Sharpe 1.24 | Signal dies |
 
+## The breakthrough (2026-12-22 EST)
+
+`-rank(ts_decay_linear(close/vwap,10)) + rank(debt/enterprise_value)` → **8 PASS, submitted as `gJgLLY7e`, Sharpe 1.70 / Fitness 1.41 / TEST 0.58.**
+
+The lever was **swapping the reversal leg to a decay-VWAP expression**, not the value leg. Progression:
+- `ts_av_diff(close,10)` + debt → correlation 0.7667
+- `ts_delta(vwap,10)` + debt → correlation 0.7326
+- `ts_decay_linear(close/vwap,10)` + debt → **< 0.7 (PASS)**
+
 ## The central pattern
 
-**Sharpe and self-correlation are strongly positively correlated.** Every high-Sharpe signal is crowded (correlation > 0.9); every low-correlation signal is weak (Sharpe < 0.5) or fails TEST. There is no middle ground under USA/TOP3000/D1 with 6 submitted alphas occupying the obvious factors.
+For most of the search, Sharpe and self-correlation were strongly positively correlated — high-Sharpe signals were crowded, low-correlation signals were weak. The escape was **structural decoupling of the correlated leg**: the 3 submitted reversal alphas all used `close`, so a VWAP-deviation decay reversal occupied a different region of signal space while keeping the debt value leg intact.
+
+Changing the *value* leg (`cashflow`, `sales/cap`, `est_eps/close`) never worked: `/cap` denominators collided with 3 submitted alphas (0.865–0.9999). Changing the *reversal* leg worked.
 
 ## Multi-leg mixing is not a fix
 

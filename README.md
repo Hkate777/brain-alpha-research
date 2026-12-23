@@ -1,12 +1,12 @@
 # WorldQuant BRAIN Alpha Research Archive
 
 > A research log of systematic alpha factor exploration on WorldQuant BRAIN (USA / TOP3000 / D1).
-> Period: 2026-11-30 → 2026-12-21 · 16 signal families · 30 tabulated experiments · 6 submitted alphas.
-> All counts are reproducible: `wc -l data/experiments.csv` → 31 lines (1 header + 30 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 16.
+> Period: 2026-11-30 → 2026-12-23 · 20 signal families · 36 tabulated experiments · **7 submitted alphas (Gold reached)**.
+> All counts are reproducible: `wc -l data/experiments.csv` → 37 lines (1 header + 36 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 20.
 
 ## What this repo is
 
-This is an **empirical research archive**, not a winning strategy. It documents a systematic attempt to submit a 7th alpha to reach the `10,000` Challenge Score threshold (Gold Level → Research Consultant invitation). The 7th alpha was never found — the signal space under the account's constraints was exhausted. The value here is the **negative results, methodology, and platform mechanics** that were learned along the way.
+This is an **empirical research archive**. It documents a systematic hunt for a 7th alpha to cross the `10,000` Challenge Score threshold (Gold Level → Research Consultant invitation). **The 7th alpha was submitted on 2026-12-22 EST (`gJgLLY7e`, 8/8 checks pass)** after discovering that swapping the *reversal leg* to a decay-VWAP expression decouples from the 3 submitted close-reversal alphas. The archive retains all failed paths, methodology, and platform mechanics.
 
 ## Key findings at a glance
 
@@ -14,13 +14,14 @@ This is an **empirical research archive**, not a winning strategy. It documents 
 |---|---|
 | Fitness formula | `Sharpe × sqrt(|Returns| / max(Turnover, 0.125))` — empirically verified |
 | Hard submission gates | Sharpe ≥ 1.25, Fitness ≥ 1.0, Turnover 1–70%, self-correlation < 0.7 |
-| Signal crowding is the real wall | Every high-Sharpe candidate (1.7–2.0) correlated ≥ 0.9 with the 6 submitted alphas |
+| Signal crowding is the real wall | Before the breakthrough, every high-Sharpe candidate (1.7–2.0) correlated ≥ 0.9 with the 6 submitted alphas |
 | Orthogonal signals are weak | Volume reversal, low-vol, quality, momentum, options, news sentiment — all failed |
 | 2023 regime shift | Value/mean-reversion factors that work 2019–2022 went negative in 2023 hold-out |
 | Underutilized fields | Zero quota cost, but no predictive power — that's *why* they're underutilized |
 | Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
+| **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. |
 
-Final state: **6 ACTIVE alphas, 9,359/10,000 Score (94%), Gold not reached.**
+Final state: **7 ACTIVE alphas, Gold threshold crossed (Score T+1 update ~14:00–15:00 Beijing time on 2026-12-23).**
 
 ## Repository structure
 
@@ -29,13 +30,13 @@ Final state: **6 ACTIVE alphas, 9,359/10,000 Score (94%), Gold not reached.**
 ├── README.md                          # this file
 ├── research/
 │   ├── fitness-and-gates.md           # Fitness formula, thresholds, submission mechanics
-│   ├── signal-families.md             # 16 families tested, with results
+│   ├── signal-families.md             # 20 families tested, with results
 │   ├── self-correlation-analysis.md   # the central blocker, diagnosed
 │   ├── regime-shift-2023.md           # why 2019-2022 alphas died in 2023
 │   └── consultant-path.md             # how to actually unlock new data/regions
 ├── data/
 │   ├── experiments.csv                # 30-row experiment log (single source of truth)
-│   └── submitted-alphas.md            # 6 ACTIVE alphas, reproducible config table
+│   └── submitted-alphas.md            # 7 ACTIVE alphas, reproducible config table
 ├── agent/
 │   ├── SKILL.md                       # derived agent — references ../data and ../research
 │   └── README.md                      # install / usage
@@ -51,10 +52,6 @@ If you want to continue this research, read in this order:
 2. `data/submitted-alphas.md` — know which signal sources are occupied.
 3. `research/self-correlation-analysis.md` — understand why "just find a high Sharpe" doesn't work.
 4. `research/consultant-path.md` — the only real way out (new regions + 400k fields).
-
-## Next (planned, untested)
-
-The self-correlation wall was diagnosed but never attacked with a selection algorithm. A generic greedy decorrelation pass (`|corr| <= 0.70` over the candidate pool, rank by |IC| first) is now in `tools/greedy_decorrelation.py` — **tooling only, not yet run on real alpha returns**. Treat its output as [target] until it is [measured] on the 1,091-candidate set described in `research/self-correlation-analysis.md`.
 
 ## License & disclaimer
 

@@ -67,7 +67,7 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 
 ## 平台机制速查
 
-- **Challenge Score**：每日上限 2000 分，1 alpha ≈ 1500–2000 分，T+1 更新（北京时间 14–15 点）。Gold 需 10,000。
+- **Challenge Score**：每日上限 2000 分，1 alpha ≈ 1500–2000 分（按当日全体用户相对评分，不固定），**美东 03:00 更新 = 北京 16:00（冬令时）/ 15:00（夏令时）**。Gold 需 **> 10,000（严格大于）**。课程不产生积分。
 - **积分清零**：30 天未到 Gold 则清零（用户曾提醒）。
 - **顾问解锁**：Gold → 邀请 → 申请 → 背调 3–4 周 → 12 区域 + 400,000 字段。这是唯一真正突破路径。
 - **新数据**：无官方日历，优先给顾问。普通用户等新数据无意义。
@@ -101,6 +101,7 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 - `../research/fitness-and-gates.md` — Fitness 公式与提交门槛
 - `../research/self-correlation-analysis.md` — 自相关诊断
 - `../research/regime-shift-2023.md` — 2023 regime shift
+- `../research/official-docs-notes.md` — 官方文档精要（Challenge 评分规则、Test Period、trade_when 语义、课程目录）
 - `../NOTES.md` — UI 与浏览器自动化踩坑
 
 安装为 Skill 时请一并复制上述文件，或保持本目录与仓库根目录的相对路径结构。

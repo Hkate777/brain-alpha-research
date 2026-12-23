@@ -46,6 +46,7 @@ Feed `SKILL.md` plus the referenced files listed below as the system prompt to a
 | `../research/fitness-and-gates.md` | `research/fitness-and-gates.md` | Fitness formula and submission gates |
 | `../research/self-correlation-analysis.md` | `research/self-correlation-analysis.md` | Self-correlation diagnosis |
 | `../research/regime-shift-2023.md` | `research/regime-shift-2023.md` | 2023 regime shift |
+| `../research/official-docs-notes.md` | `research/official-docs-notes.md` | Official scoring rules, Test Period, trade_when, course catalog |
 | `../NOTES.md` | `NOTES.md` | UI and browser automation lessons |
 
 `agent/` holds no data copies. All empirical content lives in `data/` and `research/`.

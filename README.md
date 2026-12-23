@@ -21,7 +21,7 @@ This is an **empirical research archive**. It documents a systematic hunt for a 
 | Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
 | **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. |
 
-Final state: **7 ACTIVE alphas, Gold threshold crossed (Score T+1 update ~14:00–15:00 Beijing time on 2026-12-23).**
+Final state: **7 ACTIVE alphas submitted; score was 9,359 before #7, needing >10,000 strictly for Gold (03:00 ET = 16:00 Beijing winter-time update on 2026-12-23).**
 
 ## Repository structure
 
@@ -33,7 +33,8 @@ Final state: **7 ACTIVE alphas, Gold threshold crossed (Score T+1 update ~14:00�
 │   ├── signal-families.md             # 20 families tested, with results
 │   ├── self-correlation-analysis.md   # the central blocker, diagnosed
 │   ├── regime-shift-2023.md           # why 2019-2022 alphas died in 2023
-│   └── consultant-path.md             # how to actually unlock new data/regions
+│   ├── consultant-path.md             # how to actually unlock new data/regions
+│   └── official-docs-notes.md         # distilled official Learn documentation
 ├── data/
 │   ├── experiments.csv                # 30-row experiment log (single source of truth)
 │   └── submitted-alphas.md            # 7 ACTIVE alphas, reproducible config table

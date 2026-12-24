@@ -36,7 +36,7 @@ Final state: **Gold reached — 11,172 / 10,000 Score, 7 ACTIVE alphas, Rank 19,
 │   ├── consultant-path.md             # how to actually unlock new data/regions
 │   └── official-docs-notes.md         # distilled official Learn documentation
 ├── data/
-│   ├── experiments.csv                # 30-row experiment log (single source of truth)
+│   ├── experiments.csv                # 36-row experiment log (single source of truth)
 │   └── submitted-alphas.md            # 7 ACTIVE alphas, reproducible config table
 ├── agent/
 │   ├── SKILL.md                       # derived agent — references ../data and ../research

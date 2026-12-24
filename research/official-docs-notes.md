@@ -1,6 +1,6 @@
 # Official BRAIN Learn / Documentation Notes
 
-Distilled from the platform's own Learn documentation (Chinese UI, 2026-12-23), cross-checked against our 36 empirical experiments.
+Distilled from the platform's own Learn documentation (Chinese UI, 2026-12-23), cross-checked against our 37 empirical experiments.
 
 ## 1. WorldQuant Challenge scoring (`discover-brain/challenge-help`)
 

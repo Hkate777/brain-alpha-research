@@ -23,14 +23,30 @@ Notes from the platform's built-in **interactive tutorial** on `/simulate` (6 ch
 | 5 | Gate with `trade_when` and `positive_days` | `positive_days=ts_sum(returns>0?1:0,250); trade_when(volume>adv20,positive_days,-1)` |
 | 6 | Create and **Submit** a submittable alpha | solved with `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` → `iYlren8X`, 8 PASS, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05 |
 
-## Chapter 3 of 6 — Fundamental Alphas (in progress)
+## Chapter 3 of 6 — Fundamental Alphas (5/6 complete)
 
 | Task | Requirement | Official answer |
 |---|---|---|
 | 1 | Balance-sheet fields `assets` / `equity` / `debt` | `equity/assets` |
 | 2 | Compare `operating_income` with market cap `cap` | `operating_income/cap` |
+| 3 | Compare `ebitda` with Enterprise Value | `ebitda/enterprise_value` |
+| 4 | Compare OEY using `ts_rank()` | `ts_rank(operating_income/cap,250)` |
+| 5 | Simulate on a different universe (TOP1000 / TOP500 / TOP200) | Settings → Universe `TOP500`, simulate `# TOP500` + `ts_rank(operating_income/cap,250)` |
+| 6 | Create and **Submit** a new submittable alpha (also check other delay/universe) | **open** — needs a 9th ACTIVE alpha orthogonal to all 8 |
 
-**Important:** the tutorial checker matches specific fields/expressions, not just "any alpha containing debt". Use the official answer when present.
+### Chapter 3 task 6: failed candidates (do not repeat)
+
+| Expression | Blocker |
+|---|---|
+| `-rank(ts_decay_linear(close/open,10)) + rank(ebitda/enterprise_value)` | self-correlation 0.8272 |
+| `-rank(ts_decay_linear(vwap/open,10)) + rank(ebitda/enterprise_value)` | self-correlation 0.8184 |
+| `-rank(ts_decay_linear(vwap/open,10)) + rank(debt/equity)` | self-correlation 0.8560 |
+| `-rank(ts_zscore(close/open,20)) + rank(debt/enterprise_value)` | Fitness 0.72 (Turnover 42.63%) |
+| `-rank(ts_decay_linear(close/open,20)) + rank(debt/enterprise_value)` | launched, result unobserved (session interrupt) |
+
+Next lever: drop `/enterprise_value` and `/cap` value legs (occupied), or switch universe/delay first, then re-test a new fundamental value leg.
+
+**Important:** the tutorial checker matches specific fields/expressions/settings, not just "any alpha containing debt" or "any submission". Use the official answer when present.
 
 ### `trade_when` semantics (official)
 `trade_when(event_condition, alpha_expression, -1)`:

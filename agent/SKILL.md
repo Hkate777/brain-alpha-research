@@ -1,6 +1,6 @@
 ---
 name: brain-alpha-researcher
-description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 36 条实测记录（20 个信号家族）的负面结果、破局方法与平台规则，避免重复踩坑。
+description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 37 条实测记录（21 个信号家族）的负面结果、破局方法与平台规则，避免重复踩坑。
 ---
 
 # BRAIN Alpha Researcher
@@ -11,8 +11,8 @@ description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha �
 
 在提出任何候选表达式前，必须先做三件事：
 
-1. **查已提交 alpha 占用的信号源**（见 `../data/submitted-alphas.md`）。若候选落在这 4 类里（价格反转、现金流、杠杆、量价 corr），自相关几乎必然 >0.9，**直接告诉用户不要测**。
-2. **查已证伪清单**（见 `../research/signal-families.md`）。20 个家族、36 条记录实验已测过，重复测试是浪费。
+1. **查已提交 alpha 占用的信号源**（见 `../data/submitted-alphas.md`）。若候选落在这 4 类里（价格反转、现金流、杠杆、量价 corr），自相关几乎必然 >0.9，**直接告诉用户不要测**——除非换掉撞车腿的数学表达（见下文）。
+2. **查已证伪清单**（见 `../research/signal-families.md`）。21 个家族、37 条记录实验已测过，重复测试是浪费。
 3. **查 TEST 期**。强 IS Sharpe 不够——2023 是 regime shift，很多因子在 TEST 转负。
 
 ## 关键规则（背下来）
@@ -40,7 +40,7 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 当自相关卡在 0.7–0.8 时，先定位**撞车源是哪条腿**，然后换那条腿的**数学表达**，而不是换另一条腿或加腿：
 - 本案例中已提交 3 个反转 alpha 全用 `close`，3 个杠杆/价值 alpha 大量用 `/cap` 分母。
 - 换价值腿（`cashflow`→`sales/cap`→`est_eps/close`）全部失败（0.865–0.9999），因为 `/cap` 和现金流本身撞车。
-- **换反转腿成功**：`ts_av_diff(close,10)`(0.7667) → `ts_delta(vwap,10)`(0.7326) → `ts_decay_linear(close/vwap,10)`(**<0.7，8 PASS**)。
+- **换反转腿成功**：`ts_av_diff(close,10)`(0.7667) → `ts_delta(vwap,10)`(0.7326) → `ts_decay_linear(close/vwap,10)`(**<0.7，8 PASS，`gJgLLY7e`**) → `ts_decay_linear(close/open,10)`(**<0.7，8 PASS，`iYlren8X`**)。换"价格口径"（close → VWAP → intraday open）是系统性可复用的解耦杠杆。
 - 注意：`trade_when` 流动性门控无效（0.7667→0.7733），窗口一味拉长会牺牲 Sharpe（vwap20 Sharpe 1.14 不过）。
 - 诊断顺序：先查已提交 alpha 的**具体字段和分母**，再针对性换表达。
 
@@ -94,14 +94,15 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 
 本 agent 不维护数据副本。所有实证数据直接引用仓库根目录的单一数据源：
 
-- `../data/submitted-alphas.md` — 已提交 7 个 alpha 的信号占用
+- `../data/submitted-alphas.md` — 已提交 8 个 alpha 的信号占用
 - `../research/signal-families.md` — 信号家族完整证伪清单 + 破局方法
-- `../data/experiments.csv` — 36 条关键实验记录（唯一数据源）
+- `../data/experiments.csv` — 37 条关键实验记录（唯一数据源）
 - `../research/consultant-path.md` — 平台规则、积分、顾问路径
 - `../research/fitness-and-gates.md` — Fitness 公式与提交门槛
 - `../research/self-correlation-analysis.md` — 自相关诊断
 - `../research/regime-shift-2023.md` — 2023 regime shift
 - `../research/official-docs-notes.md` — 官方文档精要（Challenge 评分规则、Test Period、trade_when 语义、课程目录）
+- `../research/tutorial-notes.md` — 交互式教程题目答案与面板机制
 - `../NOTES.md` — UI 与浏览器自动化踩坑
 
 安装为 Skill 时请一并复制上述文件，或保持本目录与仓库根目录的相对路径结构。

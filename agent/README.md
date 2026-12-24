@@ -1,11 +1,11 @@
 # brain-alpha-researcher Agent
 
-An agent derived from 36 tabulated WorldQuant BRAIN experiments (20 signal families) that reached Gold on the 7th submitted alpha. Its purpose is to **stop you from repeating dead ends** and point to the structural lever that worked.
+An agent derived from 37 tabulated WorldQuant BRAIN experiments (21 signal families) that reached Gold on the 7th submitted alpha. Its purpose is to **stop you from repeating dead ends** and point to the structural lever that worked.
 
 ## What it encodes
 
-- The 7 submitted alphas and their occupied signal space (so it can say "don't test reversal/cashflow/leverage/corr — guaranteed 0.9+ correlation").
-- The 20 signal families with measured Sharpe/Fitness/correlation — including the breakthrough decay-VWAP reversal that broke the 0.7 barrier.
+- The 8 submitted alphas and their occupied signal space (so it can say "don't test reversal/cashflow/leverage/corr — guaranteed 0.9+ correlation" unless you swap the correlated leg's expression).
+- The 21 signal families with measured Sharpe/Fitness/correlation — including the decay-VWAP and intraday `close/open` reversals that broke the 0.7 barrier.
 - The Fitness formula and all submission gates.
 - The 2023 regime shift lesson (strong IS ≠ submittable; TEST is decisive).
 - The multi-leg mixing trap (3 legs raised correlation, not lowered it).
@@ -39,14 +39,15 @@ Feed `SKILL.md` plus the referenced files listed below as the system prompt to a
 
 | Referenced by SKILL.md | Lives in repo root | Purpose |
 |---|---|---|
-| `../data/submitted-alphas.md` | `data/submitted-alphas.md` | 7 submitted alphas, reproducible config table |
-| `../research/signal-families.md` | `research/signal-families.md` | 20 families with measured results + breakthrough |
-| `../data/experiments.csv` | `data/experiments.csv` | 36 experiments, 11 columns, no BOM |
+| `../data/submitted-alphas.md` | `data/submitted-alphas.md` | 8 submitted alphas, reproducible config table |
+| `../research/signal-families.md` | `research/signal-families.md` | 21 families with measured results + breakthrough |
+| `../data/experiments.csv` | `data/experiments.csv` | 37 experiments, 11 columns, no BOM |
 | `../research/consultant-path.md` | `research/consultant-path.md` | Score, Gold, consultant unlock path |
 | `../research/fitness-and-gates.md` | `research/fitness-and-gates.md` | Fitness formula and submission gates |
 | `../research/self-correlation-analysis.md` | `research/self-correlation-analysis.md` | Self-correlation diagnosis |
 | `../research/regime-shift-2023.md` | `research/regime-shift-2023.md` | 2023 regime shift |
 | `../research/official-docs-notes.md` | `research/official-docs-notes.md` | Official scoring rules, Test Period, trade_when, course catalog |
+| `../research/tutorial-notes.md` | `research/tutorial-notes.md` | Interactive tutorial answers and UI mechanics |
 | `../NOTES.md` | `NOTES.md` | UI and browser automation lessons |
 
 `agent/` holds no data copies. All empirical content lives in `data/` and `research/`.

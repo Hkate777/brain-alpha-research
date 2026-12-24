@@ -1,10 +1,10 @@
-# The 7 ACTIVE Submitted Alphas (Reproducible)
+# The 8 ACTIVE Submitted Alphas (Reproducible)
 
 These define the occupied signal space. Any new alpha must be orthogonal to all of them.
 
 ## Common configuration
 
-All 7 were submitted under USA / TOP3000 / Fast Expression. Five use the default settings below; #3 and #4 use the early deviations. Per-alpha details are in the table.
+All 8 were submitted under USA / TOP3000 / Fast Expression. Six use the default settings below; #3 and #4 use the early deviations. Per-alpha details are in the table.
 
 | Setting | Default | Early submissions |
 |---|---|---|
@@ -15,7 +15,7 @@ All 7 were submitted under USA / TOP3000 / Fast Expression. Five use the default
 | Decay | 4 | 0 (alphas #3, #4) |
 | Truncation | 0.01 | 0.08 (alphas #3, #4) |
 
-## The alphas (7 as of 2026-12-22 EST)
+## The alphas (8 as of 2026-12-24)
 
 | # | Alpha ID | Expression | Signal family | Config / result |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ All 7 were submitted under USA / TOP3000 / Fast Expression. Five use the default
 | 5 | `A1LzmV2d` | `-1*(group_rank(ts_delta(close,5),subindustry) + group_rank(ts_delta(close,10),subindustry) + ...)` | Group-rank reversal | D1 / TOP3000 / Subindustry / Decay4 · 2026-11-25 · `...` = additional short-window group_rank reversal terms (truncated in source log) |
 | 6 | `rK0gG7go` | `-1*(rank(ts_delta(close,5)) + rank(ts_delta(close,10)) + rank(ts_delta(close,20)) + rank(ts_delta(close,60)))` | Multi-window reversal | D1 / TOP3000 / Subindustry / Decay4 · 2026-11-25 |
 | 7 | `gJgLLY7e` | `-rank(ts_decay_linear(close/vwap,10)) + rank(debt/enterprise_value)` | Decay-VWAP reversal + debt | **D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01** · 2026-12-22 EST · Sharpe 1.70 / Fitness 1.41 / TEST 2023 Sharpe 0.58 / 8-of-8 checks. **The breakthrough alpha that reached Gold.** |
+| 8 | `iYlren8X` | `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` | Intraday reversal + debt | **D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01** · 2026-12-24 · Sharpe 1.83 / Fitness 1.64 / Turnover 23.91% / Returns 19.19% / TEST 2023 Sharpe 1.05 / 8-of-8 checks. **Intraday `close/open` decouples from the 7 close/VWAP reversal alphas.** |
 
 ## Reproduce one
 
@@ -36,7 +37,7 @@ All 7 were submitted under USA / TOP3000 / Fast Expression. Five use the default
 
 ## Occupied signal map
 
-- **Price reversal**: fully occupied (plain, group_rank, multi-window, ts_av_diff, decay-VWAP)
+- **Price reversal**: fully occupied (plain, group_rank, multi-window, ts_av_diff, decay-VWAP, intraday `close/open`)
 - **Cash flow**: occupied
 - **Leverage**: heavily occupied (3 alphas)
 - **Price-volume correlation**: occupied (corr10, corr30)

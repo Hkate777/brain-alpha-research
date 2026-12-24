@@ -4,7 +4,7 @@ These define the occupied signal space. Any new alpha must be orthogonal to all 
 
 ## Common configuration
 
-All 6 were submitted under USA / D1 / TOP3000 / Fast Expression. Per-alpha deviations are in the table.
+All 7 were submitted under USA / TOP3000 / Fast Expression. Five use the default settings below; #3 and #4 use the early deviations. Per-alpha details are in the table.
 
 | Setting | Default | Early submissions |
 |---|---|---|

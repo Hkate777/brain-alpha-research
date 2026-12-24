@@ -35,3 +35,4 @@ rank(liabilities/assets),leverage,TOP3000,0,Industry,1.08,,,,rejected,Sharpe <1.
 "-rank(ts_delta(vwap,5))+rank(debt/enterprise_value)",VWAP reversal+debt,TOP3000,1,Subindustry,1.69,1.32,0.7622,,rejected,Shorter window worse than 10
 "-rank(ts_delta(vwap,20))+rank(debt/enterprise_value)",VWAP reversal+debt,TOP3000,1,Subindustry,1.14,1.04,,,rejected,Sharpe below 1.25
 "-rank(ts_decay_linear(close/vwap,10))+rank(debt/enterprise_value)",decay VWAP reversal+debt,TOP3000,1,Subindustry,1.70,1.41,<0.7,0.58,submitted,7th ACTIVE alpha gJgLLY7e; 8 PASS; 2026-12-22 EST
+"-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)",intraday reversal+debt,TOP3000,1,Subindustry,1.83,1.64,<0.7,1.05,submitted,8th ACTIVE alpha iYlren8X; 8 PASS; 2026-12-24

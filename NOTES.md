@@ -1,6 +1,6 @@
 # Platform UI & Browser Automation Notes
 
-Hard-won lessons from 36 tabulated simulations via browser automation. These cost hours — documented so you don't repeat them.
+Hard-won lessons from 37 tabulated simulations via browser automation. These cost hours — documented so you don't repeat them.
 
 ## Simulate button
 

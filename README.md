@@ -1,8 +1,8 @@
 # WorldQuant BRAIN Alpha Research Archive
 
 > A research log of systematic alpha factor exploration on WorldQuant BRAIN (USA / TOP3000 / D1).
-> Period: 2026-11-30 → 2026-12-23 · 20 signal families · 36 tabulated experiments · **7 submitted alphas (Gold reached)**.
-> All counts are reproducible: `wc -l data/experiments.csv` → 37 lines (1 header + 36 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 20.
+> Period: 2026-11-30 → 2026-12-24 · 21 signal families · 37 tabulated experiments · **8 submitted alphas (Gold reached)**.
+> All counts are reproducible: `wc -l data/experiments.csv` → 38 lines (1 header + 37 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 21.
 
 ## What this repo is
 
@@ -19,9 +19,9 @@ This is an **empirical research archive**. It documents a systematic hunt for a 
 | 2023 regime shift | Value/mean-reversion factors that work 2019–2022 went negative in 2023 hold-out |
 | Underutilized fields | Zero quota cost, but no predictive power — that's *why* they're underutilized |
 | Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
-| **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. |
+| **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. A second decoupling via intraday `close/open` produced the 8th ACTIVE alpha (`iYlren8X`, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05). |
 
-Final state: **Gold reached — 11,172 / 10,000 Score, 7 ACTIVE alphas, Rank 19,003 (2026-12-23 16:00 Beijing). Research Consultant invitation received via platform.** Next step: Workday application (20-day deadline) → contract → background check.
+Final state: **Gold reached — 11,172 / 10,000 Score, 8 ACTIVE alphas, Rank 19,003 (2026-12-23 16:00 Beijing). Research Consultant invitation received via platform.** Next step: Workday application (20-day deadline) → contract → background check.
 
 ## Repository structure
 
@@ -30,14 +30,15 @@ Final state: **Gold reached — 11,172 / 10,000 Score, 7 ACTIVE alphas, Rank 19,
 ├── README.md                          # this file
 ├── research/
 │   ├── fitness-and-gates.md           # Fitness formula, thresholds, submission mechanics
-│   ├── signal-families.md             # 20 families tested, with results
+│   ├── signal-families.md             # 21 families tested, with results
 │   ├── self-correlation-analysis.md   # the central blocker, diagnosed
 │   ├── regime-shift-2023.md           # why 2019-2022 alphas died in 2023
 │   ├── consultant-path.md             # how to actually unlock new data/regions
-│   └── official-docs-notes.md         # distilled official Learn documentation
+│   ├── official-docs-notes.md         # distilled official Learn documentation
+│   └── tutorial-notes.md              # interactive tutorial tasks & UI mechanics
 ├── data/
-│   ├── experiments.csv                # 36-row experiment log (single source of truth)
-│   └── submitted-alphas.md            # 7 ACTIVE alphas, reproducible config table
+│   ├── experiments.csv                # 37-row experiment log (single source of truth)
+│   └── submitted-alphas.md            # 8 ACTIVE alphas, reproducible config table
 ├── agent/
 │   ├── SKILL.md                       # derived agent — references ../data and ../research
 │   └── README.md                      # install / usage

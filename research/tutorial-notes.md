@@ -23,7 +23,7 @@ Notes from the platform's built-in **interactive tutorial** on `/simulate` (6 ch
 | 5 | Gate with `trade_when` and `positive_days` | `positive_days=ts_sum(returns>0?1:0,250); trade_when(volume>adv20,positive_days,-1)` |
 | 6 | Create and **Submit** a submittable alpha | solved with `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` → `iYlren8X`, 8 PASS, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05 |
 
-## Chapter 3 of 6 — Fundamental Alphas (5/6 complete)
+## Chapter 3 of 6 — Fundamental Alphas (6/6 complete)
 
 | Task | Requirement | Official answer |
 |---|---|---|
@@ -32,7 +32,7 @@ Notes from the platform's built-in **interactive tutorial** on `/simulate` (6 ch
 | 3 | Compare `ebitda` with Enterprise Value | `ebitda/enterprise_value` |
 | 4 | Compare OEY using `ts_rank()` | `ts_rank(operating_income/cap,250)` |
 | 5 | Simulate on a different universe (TOP1000 / TOP500 / TOP200) | Settings → Universe `TOP500`, simulate `# TOP500` + `ts_rank(operating_income/cap,250)` |
-| 6 | Create and **Submit** a new submittable alpha (also check other delay/universe) | **open** — needs a 9th ACTIVE alpha orthogonal to all 8 |
+| 6 | Create and **Submit** a new submittable alpha (also check other delay/universe) | solved with `-rank(ts_decay_linear(close/open,10)) + rank(operating_income/equity)` → `pwGJmlb` (9th ACTIVE, 2026-12-25 EST). Replacing `/enterprise_value` with the ROE leg `operating_income/equity` broke self-correlation >0.7 |
 
 ### Chapter 3 task 6: failed candidates (do not repeat)
 
@@ -43,8 +43,20 @@ Notes from the platform's built-in **interactive tutorial** on `/simulate` (6 ch
 | `-rank(ts_decay_linear(vwap/open,10)) + rank(debt/equity)` | self-correlation 0.8560 |
 | `-rank(ts_zscore(close/open,20)) + rank(debt/enterprise_value)` | Fitness 0.72 (Turnover 42.63%) |
 | `-rank(ts_decay_linear(close/open,20)) + rank(debt/enterprise_value)` | launched, result unobserved (session interrupt) |
+| `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` on **USA / D0 / TOP3000** | TRAIN Sharpe 1.54 / Fitness 1.28 / Turnover 24.14%; TEST 2023 Sharpe 0.86 / Fitness 0.49 → `Needs Improvement`, Check Submission disabled |
 
-Next lever: drop `/enterprise_value` and `/cap` value legs (occupied), or switch universe/delay first, then re-test a new fundamental value leg.
+**Resolution:** swap the value leg to `rank(operating_income/equity)` (ROE). That produced `pwGJmlb` (9th ACTIVE alpha, 2026-12-25 EST, 8 PASS) and cleared Chapter 3 task 6. `/enterprise_value` and `/cap` are occupied; delay 0 does **not** rescue the debt/EV expression.
+
+## Chapter 4 of 6 — Option Alphas (2/4 complete, previous cycle)
+
+| Task | Requirement | Official answer |
+|---|---|---|
+| 1 | Rank call implied volatility | `rank(implied_volatility_call_120)` |
+| 2 | Call-put IV difference | `implied_volatility_call_120 - implied_volatility_put_120` |
+| 3 | Bucket cap and neutralize | `lv_difference = implied_volatility_call_120 - implied_volatility_put_120; cap_group = bucket(rank(cap),range="0,1,0.1"); group_neutralize(lv_difference,cap_group)` |
+| 4 | remaining task | see tutorial panel |
+
+**Cycle reset (observed 2026-12-28):** the platform replaced/reset the interactive tutorial to `Chapter 1 of 6: BRAIN Basics (0/7)` with a new "Tutorial Checks" panel that explicitly lists satisfied/failed checks (e.g. "Use 'returns' data field", "Using redundant data field ..."). Prior chapter progress no longer displays, though all 9 ACTIVE alphas and Gold status persist.
 
 **Important:** the tutorial checker matches specific fields/expressions/settings, not just "any alpha containing debt" or "any submission". Use the official answer when present.
 

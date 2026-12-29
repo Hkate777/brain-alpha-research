@@ -1,5 +1,9 @@
 # How to Actually Unlock New Data & Regions
 
+## Current status (2026-12-28)
+
+Gold reached (11,172 / 10,000 on 2026-12-23, Rank 19,003); 9 ACTIVE alphas. Research Consultant invitation received via platform popup; Workday questionnaire submitted and **under review** as of 2026-12-28. Remaining steps are identity/bank/contract/background check and must be completed by the account holder.
+
 ## The deadlock
 
 Need a 7th alpha → need 10,000 Score (Gold) → need Research Consultant → unlocks 12 regions + 400,000 fields → but consultant application itself requires Gold. The only way out is to pass one more alpha with the current 7-category / USA-only data, which we exhausted.

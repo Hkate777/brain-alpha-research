@@ -1,6 +1,6 @@
 # Platform UI & Browser Automation Notes
 
-Hard-won lessons from 37 tabulated simulations via browser automation. These cost hours — documented so you don't repeat them.
+Hard-won lessons from 38 tabulated simulations via browser automation. These cost hours — documented so you don't repeat them.
 
 ## Simulate button
 
@@ -25,6 +25,12 @@ Hard-won lessons from 37 tabulated simulations via browser automation. These cos
 Reopens constantly. Reliable exit:
 - RESULTS panel → bottom "Give feedback?" area → **Exit tutorial mode** link → confirm **Exit**.
 - Or toggle top TUTORIAL tab grey, then close the yellow banner X.
+
+### New tutorial checks (observed 2026-12-28)
+- Platform reset interactive tutorial to Chapter 1 of 6 (0/7) and added a **Tutorial Checks** panel that lists explicit checks (e.g. `Use "returns" data field`, `Using redundant data field ...`).
+- Checks are evaluated **when a simulation completes while its task is active**. If you advance to the next task using a simulation that finished under the previous task, append harmless whitespace (e.g. trailing space) to force a fresh run.
+- A **"1 day streak"** celebration modal can pop up after simulation and cover the Next button; dismiss with `Cool!`.
+- `Simulate` is disabled for an unchanged expression+settings; whitespace suffices to re-enable it.
 
 ## Browser extension instability
 

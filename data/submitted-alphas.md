@@ -1,10 +1,10 @@
-# The 8 ACTIVE Submitted Alphas (Reproducible)
+# The 9 ACTIVE Submitted Alphas (Reproducible)
 
 These define the occupied signal space. Any new alpha must be orthogonal to all of them.
 
 ## Common configuration
 
-All 8 were submitted under USA / TOP3000 / Fast Expression. Six use the default settings below; #3 and #4 use the early deviations. Per-alpha details are in the table.
+All 9 were submitted under USA / TOP3000 / Fast Expression. Seven use the default settings below; #3 and #4 use the early deviations. Per-alpha details are in the table.
 
 | Setting | Default | Early submissions |
 |---|---|---|
@@ -15,7 +15,7 @@ All 8 were submitted under USA / TOP3000 / Fast Expression. Six use the default 
 | Decay | 4 | 0 (alphas #3, #4) |
 | Truncation | 0.01 | 0.08 (alphas #3, #4) |
 
-## The alphas (8 as of 2026-12-24)
+## The alphas (9 as of 2026-12-28)
 
 | # | Alpha ID | Expression | Signal family | Config / result |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ All 8 were submitted under USA / TOP3000 / Fast Expression. Six use the default 
 | 6 | `rK0gG7go` | `-1*(rank(ts_delta(close,5)) + rank(ts_delta(close,10)) + rank(ts_delta(close,20)) + rank(ts_delta(close,60)))` | Multi-window reversal | D1 / TOP3000 / Subindustry / Decay4 · 2026-11-25 |
 | 7 | `gJgLLY7e` | `-rank(ts_decay_linear(close/vwap,10)) + rank(debt/enterprise_value)` | Decay-VWAP reversal + debt | **D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01** · 2026-12-22 EST · Sharpe 1.70 / Fitness 1.41 / TEST 2023 Sharpe 0.58 / 8-of-8 checks. **The breakthrough alpha that reached Gold.** |
 | 8 | `iYlren8X` | `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` | Intraday reversal + debt | **D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01** · 2026-12-24 · Sharpe 1.83 / Fitness 1.64 / Turnover 23.91% / Returns 19.19% / TEST 2023 Sharpe 1.05 / 8-of-8 checks. **Intraday `close/open` decouples from the 7 close/VWAP reversal alphas.** |
+| 9 | `pwGJmlb` | `-rank(ts_decay_linear(close/open,10)) + rank(operating_income/equity)` | Intraday reversal + ROE | **D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01** · 2026-12-25 EST · 8-of-8 checks. **Swapping the debt/EV value leg for ROE (`operating_income/equity`) broke self-correlation >0.7 and completed tutorial Chapter 3 task 6.** |
 
 ## Reproduce one
 
@@ -41,6 +42,7 @@ All 8 were submitted under USA / TOP3000 / Fast Expression. Six use the default 
 - **Cash flow**: occupied
 - **Leverage**: heavily occupied (3 alphas)
 - **Price-volume correlation**: occupied (corr10, corr30)
+- **Profitability / ROE**: occupied (`operating_income/equity`)
 
 ## Unoccupied (tested, all failed)
 

@@ -1,6 +1,6 @@
-# Signal Families Tested (21 families, 37 tabulated experiments)
+# Signal Families Tested (22 families, 38 tabulated experiments)
 
-Counts are reproducible from `../data/experiments.csv` (37 data rows, 21 unique `family` values).
+Counts are reproducible from `../data/experiments.csv` (38 data rows, 22 unique `family` values).
 
 All tests: USA / D1 / TOP3000 / Subindustry / Decay 4 / Trunc 0.01 unless noted.
 
@@ -52,6 +52,7 @@ The lever was **swapping the reversal leg to a decay-VWAP expression**, not the 
 - `ts_delta(vwap,10)` + debt → correlation 0.7326
 - `ts_decay_linear(close/vwap,10)` + debt → **< 0.7 (PASS, `gJgLLY7e`)**
 - `ts_decay_linear(close/open,10)` + debt → **< 0.7 (PASS, `iYlren8X`, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05)** — second confirmation of the same lever: intraday `close/open` reversal decouples from both close-based and decay-VWAP reversals.
+- `ts_decay_linear(close/open,10)` + `operating_income/equity` (ROE) → **< 0.7 (PASS, `pwGJmlb`, 2026-12-25 EST)** — third decoupling: an unoccupied *value* leg (ROE instead of `/enterprise_value` or `/cap`) solves self-correlation once the crowded denominator is removed.
 
 ## The central pattern
 

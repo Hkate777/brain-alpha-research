@@ -2,7 +2,7 @@
 
 ## Current status (2026-12-28)
 
-Gold reached (11,172 / 10,000 on 2026-12-23, Rank 19,003); 9 ACTIVE alphas. Research Consultant invitation received via platform popup; Workday questionnaire submitted and **under review** as of 2026-12-28. Remaining steps are identity/bank/contract/background check and must be completed by the account holder.
+Gold reached (11,172 / 10,000 on 2026-12-23, Rank 19,003); 10 ACTIVE alphas. Research Consultant invitation received via platform popup; Workday questionnaire submitted and **under review** as of 2026-12-28. Remaining steps are identity/bank/contract/background check and must be completed by the account holder.
 
 ## The deadlock
 

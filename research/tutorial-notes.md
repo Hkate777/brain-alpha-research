@@ -21,7 +21,7 @@ Notes from the platform's built-in **interactive tutorial** on `/simulate` (6 ch
 | 1–3 | Price-volume constructs | `rank(ts_delta(close,5))`, `rank(ts_mean(vwap/close,20))`, etc. |
 | 4 | Count positive-return days over 250d | `rank(ts_sum(returns>0?1:0,250))` |
 | 5 | Gate with `trade_when` and `positive_days` | `positive_days=ts_sum(returns>0?1:0,250); trade_when(volume>adv20,positive_days,-1)` |
-| 6 | Create and **Submit** a submittable alpha | solved with `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` → `iYlren8X`, 8 PASS, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05 |
+| 6 | Create and **Submit** a submittable alpha | initially `iYlren8X` (8 PASS, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05); in the **2026-12-28 reset cycle** solved again with `-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)` → `RRKjYag` (10th ACTIVE, 8 PASS, Sharpe 1.45 / Returns 8.76% / Turnover 11.06%, 2027-01-02 EST). Asset turnover `sales/assets` broke self-correlation <0.7 after ~20 failed candidates; see `../research/self-correlation-analysis.md`. |
 
 ## Chapter 3 of 6 — Fundamental Alphas (6/6 complete)
 

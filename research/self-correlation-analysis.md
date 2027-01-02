@@ -101,6 +101,6 @@ All USA / D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01 unless noted. Full tab
 | `-rank(ts_decay_linear(close/vwap,10)) + rank(vec_avg(annual_dividend_yield))` | `d5o5ZpQg` | Sharpe 0.59 / Turnover 94.55% |
 | `rank(est_eps/close) + rank(debt/enterprise_value)` D1 / `rank(debt/enterprise_value) + rank(operating_income/equity)` D0 | `J1MMKXj`, `RRKjQerb` | Sharpe 0.88 / 1.05 |
 
-**Key insight:** `sales/assets` (asset turnover) is a genuinely orthogonal value/efficiency leg — it pulled self-corr down from ~0.82 to **0.7458**, whereas `est_eps/close` correlates with the existing value/quality cluster even though none of the 9 ACTIVE alphas uses it directly. `close/vwap` window 20 is the strongest decorrelated reversal leg. `est_eps` is unavailable at Delay 0; `ts_max` and `ts_skewness` are inaccessible on this tier.
+**Key insight:** `sales/assets` (asset turnover) is a genuinely orthogonal value/efficiency leg — it pulled self-corr down from ~0.82 to **0.7458**, whereas `est_eps/close` correlates with the existing value/quality cluster even though none of the 9 then-ACTIVE alphas used it directly. `close/vwap` window 20 is the strongest decorrelated reversal leg. `est_eps` is unavailable at Delay 0; `ts_max` and `ts_skewness` are inaccessible on this tier.
 
-**Open lever:** iterate around `npQxgwY8` (window 30/40, `ts_rank(sales/assets,250)`, Industry neutralization, alternative operator on the reversal leg) to cross `<0.7`.
+**Resolution:** `-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)` (`RRKjYag`, Sharpe 1.45 / Returns 8.76% / Turnover 11.06%, 8 PASS, 2027-01-02 EST) crossed `<0.7` and became the 10th ACTIVE alpha.

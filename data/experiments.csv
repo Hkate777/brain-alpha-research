@@ -56,4 +56,4 @@ rank(debt/enterprise_value) + rank(operating_income/equity),fundamental leverage
 "rank(est_eps/close) - 0.5*rank(ts_decay_linear(close/vwap,20))",analyst EPS - decay VWAP,TOP3000,1,Subindustry,1.28,,0.7922,,rejected,LLrVXGza; reversing leg weights
 "-rank(ts_decay_linear(close/vwap,20)) + rank(sales/assets)",decay VWAP reversal+asset turnover,TOP3000,1,Subindustry,1.58,,0.7458,,rejected,npQxgwY8; Returns 9.80% / Turnover 17.92%; 7 PASS 1 FAIL; closest to <0.7 (0.046 above)
 "-rank(ts_decay_linear(close/low,20)) + rank(sales/assets)",decay close/low reversal+asset turnover,TOP3000,1,Subindustry,0.38,,,,rejected,58enlPaN; close/low has no signal
-"-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)",decay VWAP reversal+asset turnover,TOP3000,1,Subindustry,1.45,,,,pending,RRKjYag; submission check pending at login expiry
+"-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)",decay VWAP reversal+asset turnover,TOP3000,1,Subindustry,1.45,,<0.7,,submitted,"10th ACTIVE alpha RRKjYag; 8 PASS; 2027-01-02 EST; Returns 8.76% / Turnover 11.06%; sales/assets asset turnover leg broke self-correlation <0.7"

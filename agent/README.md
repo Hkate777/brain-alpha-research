@@ -1,10 +1,10 @@
 # brain-alpha-researcher Agent
 
-An agent derived from 58 tabulated WorldQuant BRAIN experiments (35 signal families) that reached Gold on the 7th submitted alpha and now has 9 ACTIVE alphas. Its purpose is to **stop you from repeating dead ends** and point to the structural lever that worked.
+An agent derived from 58 tabulated WorldQuant BRAIN experiments (35 signal families) that reached Gold on the 7th submitted alpha and now has 10 ACTIVE alphas. Its purpose is to **stop you from repeating dead ends** and point to the structural lever that worked.
 
 ## What it encodes
 
-- The 9 submitted alphas and their occupied signal space (so it can say "don't test reversal/cashflow/leverage/corr — guaranteed 0.9+ correlation" unless you swap the correlated leg's expression).
+- The 10 submitted alphas and their occupied signal space (so it can say "don't test reversal/cashflow/leverage/corr — guaranteed 0.9+ correlation" unless you swap the correlated leg's expression).
 - The 35 signal families with measured Sharpe/Fitness/correlation — including the decay-VWAP and intraday `close/open` reversals that broke the 0.7 barrier.
 - The Fitness formula and all submission gates.
 - The 2023 regime shift lesson (strong IS ≠ submittable; TEST is decisive).
@@ -39,7 +39,7 @@ Feed `SKILL.md` plus the referenced files listed below as the system prompt to a
 
 | Referenced by SKILL.md | Lives in repo root | Purpose |
 |---|---|---|
-| `../data/submitted-alphas.md` | `data/submitted-alphas.md` | 9 submitted alphas, reproducible config table |
+| `../data/submitted-alphas.md` | `data/submitted-alphas.md` | 10 submitted alphas, reproducible config table |
 | `../research/signal-families.md` | `research/signal-families.md` | 35 families with measured results + breakthrough |
 | `../data/experiments.csv` | `data/experiments.csv` | 58 experiments, 11 columns, no BOM |
 | `../research/consultant-path.md` | `research/consultant-path.md` | Score, Gold, consultant unlock path |

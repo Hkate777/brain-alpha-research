@@ -94,7 +94,7 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 
 本 agent 不维护数据副本。所有实证数据直接引用仓库根目录的单一数据源：
 
-- `../data/submitted-alphas.md` — 已提交 9 个 alpha 的信号占用
+- `../data/submitted-alphas.md` — 已提交 10 个 alpha 的信号占用
 - `../research/signal-families.md` — 信号家族完整证伪清单 + 破局方法
 - `../data/experiments.csv` — 58 条关键实验记录（唯一数据源）
 - `../research/consultant-path.md` — 平台规则、积分、顾问路径

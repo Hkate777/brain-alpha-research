@@ -1,7 +1,7 @@
 # WorldQuant BRAIN Alpha Research Archive
 
 > A research log of systematic alpha factor exploration on WorldQuant BRAIN (USA / TOP3000 / D1).
-> Period: 2026-11-30 → 2027-01-02 · 35 signal families · 58 tabulated experiments · **9 submitted alphas (Gold reached)**.
+> Period: 2026-11-30 → 2027-01-02 · 35 signal families · 58 tabulated experiments · **10 submitted alphas (Gold reached)**.
 > All counts are reproducible: `wc -l data/experiments.csv` → 59 lines (1 header + 58 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 35.
 
 ## What this repo is
@@ -21,7 +21,7 @@ This is an **empirical research archive**. It documents a systematic hunt for a 
 | Multi-leg mixing fails | Adding a 3rd leg raised self-correlation 0.77 → 0.89 (signals become more "mainstream") |
 | **The breakthrough** | **Swapping the reversal leg, not the value leg**: `ts_decay_linear(close/vwap,10)` broke correlation with the 3 close-reversal alphas. Plain `ts_delta(vwap,10)` got 0.7326; decay-VWAP passed <0.7. A second decoupling via intraday `close/open` produced the 8th ACTIVE alpha (`iYlren8X`, Sharpe 1.83 / Fitness 1.64 / TEST 2023 1.05). A third via the ROE value leg `operating_income/equity` produced the 9th (`pwGJmlb`, 2026-12-25 EST). |
 
-Final state: **Gold reached — 11,172 / 10,000 Score, 9 ACTIVE alphas, Rank 19,003 (Gold verified 2026-12-23 16:00 Beijing; 9th alpha submitted 2026-12-25 EST). Research Consultant invitation received; Workday questionnaire submitted and under review (2026-12-28).** Next step: contract → background check.
+Final state: **Gold reached — 11,172 / 10,000 Score, 10 ACTIVE alphas, Rank 19,003 (Gold verified 2026-12-23 16:00 Beijing; 9th alpha 2026-12-25 EST; 10th alpha `RRKjYag` 2027-01-02 EST via `sales/assets`). Research Consultant invitation received; Workday questionnaire submitted and under review (2026-12-28).** Next step: contract → background check.
 
 ## Repository structure
 
@@ -38,7 +38,7 @@ Final state: **Gold reached — 11,172 / 10,000 Score, 9 ACTIVE alphas, Rank 19,
 │   └── tutorial-notes.md              # interactive tutorial tasks & UI mechanics
 ├── data/
 │   ├── experiments.csv                # 58-row experiment log (single source of truth)
-│   └── submitted-alphas.md            # 9 ACTIVE alphas, reproducible config table
+│   └── submitted-alphas.md            # 10 ACTIVE alphas, reproducible config table
 ├── agent/
 │   ├── SKILL.md                       # derived agent — references ../data and ../research
 │   └── README.md                      # install / usage

@@ -37,3 +37,23 @@ rank(liabilities/assets),leverage,TOP3000,0,Industry,1.08,,,,rejected,Sharpe <1.
 "-rank(ts_decay_linear(close/vwap,10))+rank(debt/enterprise_value)",decay VWAP reversal+debt,TOP3000,1,Subindustry,1.70,1.41,<0.7,0.58,submitted,7th ACTIVE alpha gJgLLY7e; 8 PASS; 2026-12-22 EST
 "-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)",intraday reversal+debt,TOP3000,1,Subindustry,1.83,1.64,<0.7,1.05,submitted,8th ACTIVE alpha iYlren8X; 8 PASS; 2026-12-24
 "-rank(ts_decay_linear(close/open,10)) + rank(operating_income/equity)",intraday reversal+ROE,TOP3000,1,Subindustry,,,,,submitted,"9th ACTIVE alpha pwGJmlb; 8 PASS; 2026-12-25 EST; ROE value leg solved self-correlation >0.7"
+"-rank(ts_delta(vwap,10)) + rank(operating_income/equity)",VWAP reversal+ROE,TOP3000,1,Subindustry,,,0.7807,,rejected,7 PASS 1 FAIL; 2026-12-29; ROE leg does not decouple plain VWAP reversal
+"-rank(ts_decay_linear(close/high,10)) + rank(operating_income/assets)",close/high reversal+ROA,TOP3000,1,Subindustry,0.94,0.67,,,rejected,Sharpe below 1.25
+"-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)",intraday reversal+debt,TOP500,1,Subindustry,1.16,0.79,,,rejected,TOP500 universe does not rescue #8 expression
+"-rank(ts_decay_linear(close/open,10)) + rank(est_eps/close)",intraday reversal+analyst EPS,TOP3000,1,Subindustry,1.99,,0.8246,,rejected,QP2Y9NiW; 7 PASS 1 FAIL; analyst EPS correlates with existing value/quality cluster
+"-rank(ts_decay_linear(close/open,10)) + 1.5*rank(est_eps/close)",intraday reversal+analyst EPS,TOP3000,1,Subindustry,1.88,,0.819,,rejected,E5zMnZl0; Trunc 0.08; IS Sharpe 2.15; truncation has no effect on self-corr
+"-rank(ts_decay_linear(close/open,10)) + 1.5*rank(est_eps/close)",intraday reversal+analyst EPS,TOP3000,1,Sector,1.70,,0.8126,,rejected,xAWAE0dw; Sector neutralization
+"-rank(ts_decay_linear(close/open,10)) + 1.5*rank(est_eps/close)",intraday reversal+analyst EPS,TOP3000,1,Market,1.48,,0.9111,,rejected,9qMEr5o2; Market neutralization worse
+"-rank(ts_decay_linear(close/vwap,10)) + 1.5*rank(est_eps/close)",decay VWAP reversal+analyst EPS,TOP3000,1,Subindustry,,,0.7949,,rejected,3qPONYXX; 7 PASS 1 FAIL
+"-zscore(ts_decay_linear(close/vwap,10)) + 1.5*rank(est_eps/close)",decay VWAP reversal+analyst EPS,TOP3000,1,Subindustry,1.43,1.29,,,rejected,E5zM9ZG1; zscore on reversal leg lowers Sharpe to Needs Improvement
+"-rank(ts_decay_linear(close/vwap,10)) + rank(operating_income/equity)",decay VWAP reversal+ROE,TOP3000,1,Subindustry,,,0.8489,,rejected,xAG1xOGj; matrix completion of #7/#8/#9 swaps still correlated
+"-rank(ts_decay_linear(close/((high+low)/2),10)) + rank(debt/enterprise_value)",decay midprice reversal+debt,TOP3000,1,Subindustry,,,0.9612,,rejected,gJGM2I3l; midprice reversal nearly identical to submitted alphas
+"-rank(ts_decay_linear(open/ts_delay(close,1),10)) + rank(debt/enterprise_value)",overnight gap reversal+debt,TOP3000,1,Subindustry,-0.03,,,,rejected,E7GPWJpN; overnight gap reversal has no predictive power
+"-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)",intraday reversal+debt,TOP2000,1,Subindustry,,,0.9644,,rejected,d5zKxPIE; TOP2000 universe
+"-rank(ts_decay_linear(close/vwap,10)) + rank(vec_avg(annual_dividend_yield))",decay VWAP reversal+dividend,TOP3000,1,Subindustry,0.59,,,,rejected,d5o5ZpQg; Turnover 94.55%
+rank(est_eps/close) + rank(debt/enterprise_value),analyst EPS+debt,TOP3000,1,Subindustry,0.88,,,,rejected,J1MMKXj; pure fundamental pair
+rank(debt/enterprise_value) + rank(operating_income/equity),fundamental leverage+ROE,TOP3000,0,Industry,1.05,,,,rejected,RRKjQerb; D0 / Decay0 / Trunc0.08
+"rank(est_eps/close) - 0.5*rank(ts_decay_linear(close/vwap,20))",analyst EPS - decay VWAP,TOP3000,1,Subindustry,1.28,,0.7922,,rejected,LLrVXGza; reversing leg weights
+"-rank(ts_decay_linear(close/vwap,20)) + rank(sales/assets)",decay VWAP reversal+asset turnover,TOP3000,1,Subindustry,1.58,,0.7458,,rejected,npQxgwY8; Returns 9.80% / Turnover 17.92%; 7 PASS 1 FAIL; closest to <0.7 (0.046 above)
+"-rank(ts_decay_linear(close/low,20)) + rank(sales/assets)",decay close/low reversal+asset turnover,TOP3000,1,Subindustry,0.38,,,,rejected,58enlPaN; close/low has no signal
+"-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)",decay VWAP reversal+asset turnover,TOP3000,1,Subindustry,1.45,,,,pending,RRKjYag; submission check pending at login expiry

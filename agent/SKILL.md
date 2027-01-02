@@ -1,6 +1,6 @@
 ---
 name: brain-alpha-researcher
-description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 38 条实测记录（22 个信号家族）的负面结果、破局方法与平台规则，避免重复踩坑。
+description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha 挖掘、回测、提交检查、提升 Sharpe/Fitness、降低自相关、判断信号是否有效、或询问 BRAIN 平台机制/积分/顾问路径时使用。内置 58 条实测记录（35 个信号家族）的负面结果、破局方法与平台规则，避免重复踩坑。
 ---
 
 # BRAIN Alpha Researcher
@@ -12,7 +12,7 @@ description: WorldQuant BRAIN alpha 研究专家。当用户要做 BRAIN alpha �
 在提出任何候选表达式前，必须先做三件事：
 
 1. **查已提交 alpha 占用的信号源**（见 `../data/submitted-alphas.md`）。若候选落在这 4 类里（价格反转、现金流、杠杆、量价 corr），自相关几乎必然 >0.9，**直接告诉用户不要测**——除非换掉撞车腿的数学表达（见下文）。
-2. **查已证伪清单**（见 `../research/signal-families.md`）。22 个家族、38 条记录实验已测过，重复测试是浪费。
+2. **查已证伪清单**（见 `../research/signal-families.md`）。35 个家族、58 条记录实验已测过，重复测试是浪费。
 3. **查 TEST 期**。强 IS Sharpe 不够——2023 是 regime shift，很多因子在 TEST 转负。
 
 ## 关键规则（背下来）
@@ -96,7 +96,7 @@ Sharpe ≥ 1.25 · Fitness ≥ 1.0 · Turnover 1–70% · 自相关 < 0.7 · 生
 
 - `../data/submitted-alphas.md` — 已提交 9 个 alpha 的信号占用
 - `../research/signal-families.md` — 信号家族完整证伪清单 + 破局方法
-- `../data/experiments.csv` — 38 条关键实验记录（唯一数据源）
+- `../data/experiments.csv` — 58 条关键实验记录（唯一数据源）
 - `../research/consultant-path.md` — 平台规则、积分、顾问路径
 - `../research/fitness-and-gates.md` — Fitness 公式与提交门槛
 - `../research/self-correlation-analysis.md` — 自相关诊断

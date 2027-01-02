@@ -67,3 +67,40 @@ The Correlation panel shows `Maximum` / `Minimum` as "-" for regular users — y
 ## Practical rule
 
 Before spending a submission, run Check Submission. If the FAIL row says self-correlation > 0.7, the alpha is dead unless Sharpe is dramatically higher. Never assume a new expression is orthogonal — measure it.
+
+## 10th-alpha search (2026-12-29, interactive tutorial Chapter 2 task 6)
+
+Measured candidates (all USA / D1 / TOP3000 / Subindustry / Decay4 unless noted):
+
+| Candidate | Result |
+|---|---|
+| `-rank(ts_decay_linear(close/high,10)) + rank(operating_income/assets)` | Sharpe 0.94 / Fitness 0.67 → fail |
+| `-rank(ts_decay_linear(close/open,10)) + rank(debt/enterprise_value)` on TOP500 | Sharpe 1.16 / Fitness 0.79 → fail |
+| `-rank(ts_delta(vwap,10)) + rank(operating_income/equity)` | 7 PASS, self-corr **0.7807** → fail |
+| `-rank(ts_decay_linear(close/((high+low)/2),10)) + rank(debt/enterprise_value)` | 7 PASS, self-corr **0.9612** → fail |
+
+Next candidate to test: `-rank(ts_decay_linear(close/vwap,10)) + rank(operating_income/equity)` — matrix completion of the two proven orthogonal swaps (#7 vs #8 reversal leg; #8 vs #9 value leg). Fallback: `-rank(ts_decay_linear(close/open,10)) + rank(est_eps/close)` or TOP2000 universe with the #8 expression.
+
+## 10th-alpha search (2026-12-29 → 2027-01-02, Chapter 2 task 6)
+
+All USA / D1 / TOP3000 / Subindustry / Decay4 / Trunc0.01 unless noted. Full tabulated data is in `../data/experiments.csv`.
+
+| Candidate | Alpha ID | Result |
+|---|---|---|
+| `-rank(ts_decay_linear(close/vwap,20)) + rank(sales/assets)` | `npQxgwY8` | Sharpe 1.58 / Returns 9.80% / Turnover 17.92% / **7 PASS, self-corr 0.7458** — closest, only 0.046 above cutoff |
+| `-rank(ts_decay_linear(close/vwap,40)) + 1.5*rank(sales/assets)` | `RRKjYag` | Sharpe 1.45; submission check pending at login expiry |
+| `-rank(ts_decay_linear(close/vwap,10)) + 1.5*rank(est_eps/close)` | `3qPONYXX` | self-corr 0.7949 |
+| `rank(est_eps/close) - 0.5*rank(ts_decay_linear(close/vwap,20))` | `LLrVXGza` | Sharpe 1.28, self-corr 0.7922 |
+| `-rank(ts_decay_linear(close/vwap,10)) + rank(operating_income/equity)` | `xAG1xOGj` | self-corr 0.8489 — matrix completion of #7/#8/#9 swaps fails |
+| `-rank(ts_decay_linear(close/open,10)) + rank(est_eps/close)` | `QP2Y9NiW` | Sharpe 1.99, self-corr 0.8246 |
+| same + `1.5*` weight, Trunc 0.08 / Sector / Market | `E5zMnZl0`, `xAWAE0dw`, `9qMEr5o2` | self-corr 0.819 / 0.8126 / 0.9111 — truncation and neutralization do not fix correlation |
+| `-rank(ts_decay_linear(close/((high+low)/2),10)) + rank(debt/enterprise_value)` | `gJGM2I3l` | self-corr 0.9612 |
+| `-rank(ts_delta(vwap,10)) + rank(operating_income/equity)` | — | 7 PASS, self-corr 0.7807 |
+| `-rank(ts_decay_linear(open/ts_delay(close,1),10)) + rank(debt/enterprise_value)` | `E7GPWJpN` | Sharpe -0.03 — overnight gap reversal has no signal |
+| `-rank(ts_decay_linear(close/low,20)) + rank(sales/assets)` | `58enlPaN` | Sharpe 0.38 |
+| `-rank(ts_decay_linear(close/vwap,10)) + rank(vec_avg(annual_dividend_yield))` | `d5o5ZpQg` | Sharpe 0.59 / Turnover 94.55% |
+| `rank(est_eps/close) + rank(debt/enterprise_value)` D1 / `rank(debt/enterprise_value) + rank(operating_income/equity)` D0 | `J1MMKXj`, `RRKjQerb` | Sharpe 0.88 / 1.05 |
+
+**Key insight:** `sales/assets` (asset turnover) is a genuinely orthogonal value/efficiency leg — it pulled self-corr down from ~0.82 to **0.7458**, whereas `est_eps/close` correlates with the existing value/quality cluster even though none of the 9 ACTIVE alphas uses it directly. `close/vwap` window 20 is the strongest decorrelated reversal leg. `est_eps` is unavailable at Delay 0; `ts_max` and `ts_skewness` are inaccessible on this tier.
+
+**Open lever:** iterate around `npQxgwY8` (window 30/40, `ts_rank(sales/assets,250)`, Industry neutralization, alternative operator on the reversal leg) to cross `<0.7`.

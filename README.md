@@ -1,8 +1,8 @@
 # WorldQuant BRAIN Alpha Research Archive
 
 > A research log of systematic alpha factor exploration on WorldQuant BRAIN (USA / TOP3000 / D1).
-> Period: 2026-11-30 → 2026-12-28 · 22 signal families · 38 tabulated experiments · **9 submitted alphas (Gold reached)**.
-> All counts are reproducible: `wc -l data/experiments.csv` → 39 lines (1 header + 38 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 22.
+> Period: 2026-11-30 → 2027-01-02 · 35 signal families · 58 tabulated experiments · **9 submitted alphas (Gold reached)**.
+> All counts are reproducible: `wc -l data/experiments.csv` → 59 lines (1 header + 58 data rows); `python -c "import csv; print(len({r['family'] for r in csv.DictReader(open('data/experiments.csv'))}))"` → 35.
 
 ## What this repo is
 
@@ -30,14 +30,14 @@ Final state: **Gold reached — 11,172 / 10,000 Score, 9 ACTIVE alphas, Rank 19,
 ├── README.md                          # this file
 ├── research/
 │   ├── fitness-and-gates.md           # Fitness formula, thresholds, submission mechanics
-│   ├── signal-families.md             # 22 families tested, with results
+│   ├── signal-families.md             # 35 families tested, with results
 │   ├── self-correlation-analysis.md   # the central blocker, diagnosed
 │   ├── regime-shift-2023.md           # why 2019-2022 alphas died in 2023
 │   ├── consultant-path.md             # how to actually unlock new data/regions
 │   ├── official-docs-notes.md         # distilled official Learn documentation
 │   └── tutorial-notes.md              # interactive tutorial tasks & UI mechanics
 ├── data/
-│   ├── experiments.csv                # 38-row experiment log (single source of truth)
+│   ├── experiments.csv                # 58-row experiment log (single source of truth)
 │   └── submitted-alphas.md            # 9 ACTIVE alphas, reproducible config table
 ├── agent/
 │   ├── SKILL.md                       # derived agent — references ../data and ../research
